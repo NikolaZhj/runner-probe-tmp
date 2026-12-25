@@ -1,0 +1,11 @@
+name: probe
+on: workflow_dispatch
+jobs:
+  p:
+    runs-on: ${{ inputs.runner || 'macos-26' }}
+    steps:
+      - run: sw_vers && uname -a
+    inputs:
+      runner:
+        type: string
+        default: macos-26
